@@ -1,0 +1,16 @@
+**Re-Gear**
+
+- [Home](Home)
+- [Project Overview](Project-Overview)
+- [Current State](Current-State)
+- [Fixes and Issue Tracking](Issues-Fixed)
+- [Ally X + GPD G1 Incident](Ally-X-and-GPD-G1-Docking-Incident)
+- [Getting Started](Getting-Started)
+- [Offline Readiness](Offline-Readiness)
+- [How Re-Gear Works](How-HDM-Works)
+- [Supported Hardware](Supported-Hardware)
+- [Safety and eGPU Handling](Safety-and-eGPU-Handling)
+- [Diagnostics and Privacy](Diagnostics-and-Privacy)
+- [Troubleshooting](Troubleshooting)
+- [Development](Development)
+- [FAQ](FAQ)
