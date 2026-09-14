@@ -1,40 +1,32 @@
-# Performance and power
+# Performance
 
-**Audience:** players and performance contributors<br>
-**Reviewed:** 2026-09-08<br>
-**Maturity:** implemented in development source; not installed or hardware validated by this review
+The Performance section is where Re-Gear groups controls that affect how a game feels and how the handheld uses its available performance.
 
-Manual TDP and optional Auto TDP aim to make handheld power control understandable.
-The [TDP contract](https://github.com/ronnierosal/Re-Gear/blob/main/docs/TDP_CONTROL.md)
-owns provider requirements, behavior, and validation. This is guarded power-limit
-control, not a promise of higher FPS, longer battery life, or universal support.
+> ### 🖼️ UI MOCKUP — Performance menu
+> **TEMPORARY IMAGE PLACEHOLDER**
+>
+> Show the Performance tab at a typical handheld screen size, including the important controls without technical diagnostic information.
+>
+> Suggested asset: `assets/wiki/mockups/performance-menu.png`
 
-## Manual and automatic control
+## For players — no technical background needed
 
-**Manual TDP** requests a supported handheld power limit. The requested value,
-read-back configured limit, and measured power consumption are different facts.
-Re-Gear must verify the configured result and handle partial failure or ownership
-changes through its recovery policy.
+> **Interface preview:** this page describes design intent and developing UI.
+> Mockups and proposed labels are not proof of your installed controls.
+> Follow the available labels in your build; see [current evidence](Current-State).
 
-**Auto TDP** adjusts within a player-selected range toward a frame-rate target.
-It depends on fresh game-bound telemetry and a supported provider. It must pause
-or stop issuing adjustments when the game, measurements, controller ownership,
-or readback becomes uncertain. It cannot guarantee a frame rate.
+## What belongs here
 
-Saving per-mode preferences does not enable control. Manual and automatic
-requests share the power-control service; opening or closing a page must not
-silently start or stop the backend session. Unsupported modes remain unavailable.
+Depending on the Re-Gear build and supported hardware, this area may include controls or status related to frame targets, refresh/display choices, performance profiles, and Auto TDP.
 
-## Current implementation and next gates
+The goal is to present useful choices in player language. You should not need to understand the underlying Linux interfaces to choose how you want a game to run.
 
-The manual controls, Auto TDP session, preference editor, and guarded provider
-path are present on main following [PR #49](https://github.com/ronnierosal/Re-Gear/pull/49).
-[PR #132](https://github.com/ronnierosal/Re-Gear/pull/132) contains additional
-provider-range and session guards and remains separate review work at this checkpoint.
+## Quick Access vs Performance
 
-**Priority:** ongoing performance work; reliability gates precede availability
-claims. Actual provider limits, competing controllers, benchmark cost, thermal
-configuration, restoration, and native UI behavior still require validation on
-the exact device/build. Do not copy wattage ranges from another handheld or run
-competing power writers as a workaround. The future [Command Center](Command-Center)
-will expose only controls supported by the current capability evidence.
+Use **Quick Access** for a setting you change frequently while playing. Use the **Performance** page for deeper configuration and personalization.
+
+> **Feature availability:** Re-Gear is under active development. Controls shown in mockups can appear, move, or change as features become validated and ready for players.
+
+## Technical details — for advanced users and contributors
+
+See the [owning contract/evidence](https://github.com/ronnierosal/Re-Gear/blob/main/docs/TDP_CONTROL.md) and [current state](Current-State). UI PR329 is a separate test candidate; this page does not establish native or hardware acceptance.

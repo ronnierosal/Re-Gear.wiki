@@ -1,99 +1,56 @@
-# Troubleshooting
+# Player Troubleshooting
 
-**Audience:** supervised testers and support reviewers<br>
-**Reviewed:** 2026-09-06<br>
-**Maturity:** diagnostic guidance; not permission to mutate hardware
+This page is for problems a player can reasonably diagnose without opening a terminal.
 
-Use Re-Gear's bounded snapshot and support preview described in
-[Diagnostics](https://github.com/ronnierosal/Re-Gear/blob/main/docs/DIAGNOSTICS.md).
-Do not begin by posting raw logs or hardware identities.
+## For players — no technical background needed
 
-## Focused troubleshooting and lessons
+### Re-Gear looks stuck
 
-- [Ally X and GPD G1](Ally-X-and-GPD-G1-Troubleshooting): display/audio, retained resources, shutdown and later source fixes.
-- [Raikiri II extra buttons](Raikiri-II-Troubleshooting): transport differences, vendor-event research and mapping limits.
+Give an in-progress transition a moment to finish and read the status shown in the interface. Avoid repeatedly triggering the same hardware transition while Re-Gear says it is still working.
 
-Each guide separates who/what/where/when, evidence and likely cause, safe steps,
-verification status and unresolved work. Contributors can use the repository
-[troubleshooting template](https://github.com/ronnierosal/Re-Gear/blob/main/docs/templates/WIKI_TROUBLESHOOTING_TEMPLATE.md)
-for another major feature when useful evidence exists. Do not publish empty
-templates or treat a completed form as current hardware validation.
+> 🖼️ **UI MOCKUP — Progress / needs-attention states**  
+> **TEMPORARY IMAGE PLACEHOLDER**  
+> Suggested asset: `assets/wiki/mockups/troubleshooting-status.png`
 
-## Common symptoms
+### A Quick Access action is unavailable
 
-### The eGPU is connected but Re-Gear does not recognize it
+Some actions depend on a feature, device, or current state. An unavailable action does not necessarily mean Re-Gear is broken. Open the related module page for more context.
 
-Check the categorical host profile, eGPU profile, USB4 authorization, required
-topology functions, driver bindings, and link state. A GPU ID alone is not proof
-of a supported eGPU profile. Incomplete or ambiguous evidence should remain
-Unknown.
+### My layout is wrong
 
-### The display connector says connected, but the TV is blank
+For newer test candidates, see [Reset Quick Access](Reset-Quick-Access).
+Those exact installed steps remain unverified; do not assume a reset control
+exists in your build or use it as a remedy for unrelated display/focus problems.
 
-Connector presence does not prove active output. Review the observed Gamescope
-output, active display category, render GPU, restart generation, verification
-stage, and recovery result. Earlier supervised attempts produced exactly this
-symptom and safely returned to Portable. The cause was first a mismatched
-private launch binding and then a root-created config that the Gamescope user
-could not read. The corrected path subsequently completed one watched TV
-transition. See the detailed
-[historical device-specific incident](Ally-X-and-GPD-G1-Docking-Incident).
+### eGPU or docking problem
 
-### The TV works, but sound still comes from the handheld
+Follow the state shown by Re-Gear and avoid physically disconnecting active external graphics hardware merely to clear an error. The supported recovery guidance will expand as the eGPU lifecycle reaches further hardware validation.
 
-Display success does not establish audio success. Inspect the current default
-SteamOS loopback sink and associate an external candidate with the freshly
-verified eGPU audio function. PipeWire numeric node IDs are transient: resolve
-one immediately before use, never store or accept one from the UI, and preserve
-a verified Portable rollback target. Automatic default-sink selection has been observed in a supervised cycle, but
-each new build and repeated cycle still needs its own verification.
+### Still having trouble?
 
-### A TV transition falls back to the handheld
+When reporting a problem, useful player-level details include:
 
-That fallback can be correct safety behavior. Record the exact build revision,
-transition stage, public reason code, and whether Portable recovery was verified.
-Do not repeatedly retry a hardware transition without diagnosing the earliest
-divergence.
+- what you were trying to do
+- what Re-Gear displayed
+- what happened instead
+- whether you were playing handheld or on an external display
+- the Re-Gear version
+- your handheld/eGPU/controller model when relevant
 
-### Sleep or disconnect remains blocked
+Use [Diagnostics and Privacy](Diagnostics-and-Privacy) for the reviewed support
+preview, and [Help Improve Re-Gear](Help-Improve-Re-Gear) to report a problem. Do not
+repeat a risky failure just to collect a report.
 
-Treat stale, loading, incomplete, unavailable, or unknown evidence as a real
-blocker. Clearing process clients alone does not establish safe physical eGPU removal.
-Follow the exact profile policy; current validation requires shutdown before disconnect.
+![Mock support preview sequence; report lines are illustrative](https://raw.githubusercontent.com/wiki/ronnierosal/Re-Gear/assets/player-manual/mock-support-preview.png)
 
-### The installed result does not match the source checkout
+*Mock picture, not a screenshot. Select **Troubleshoot**, then **Support bundle**
+and **Preview redacted support bundle** where available. Review the preview before
+copying or saving; creating a preview does not send or save a file.*
 
-Compare the installed build metadata with the intended clean repository
-revision and artifact manifest. A ZIP filename or timestamp is not provenance.
-Do not claim a fix is installed until the runtime reports the expected identity.
+## Technical details — for advanced users and contributors
 
-## Reporting an issue
-
-Start with [Help Improve Re-Gear](Help-Improve-Re-Gear) for support-preview steps, optional diagnostic commands, and a report checklist.
-
-Search [open and closed GitHub issues](https://github.com/ronnierosal/Re-Gear/issues?q=is%3Aissue) first and update a matching issue when appropriate.
-
-Include the symptom, expected behavior, Re-Gear version/revision, evidence category,
-reproduction steps, and the redacted support preview. State whether the result
-was simulated, installed, or intentionally tested on named hardware. Never
-include credentials, private addresses, raw identifiers, or an unrestricted log
-dump.
-
-## Known disconnect and reconnect findings
-
-Returning to the handheld can restore picture, controls, and sound while Steam,
-Gamescope, or the audio service still owns external resources. This is the active
-[resource-release experiment (#51)](https://github.com/ronnierosal/Re-Gear/issues/51),
-with [audio ownership tracked separately (#52)](https://github.com/ronnierosal/Re-Gear/issues/52).
-Do not interpret a normal Portable screen or silent audio as unplug permission.
-Use the reviewed support preview above when reporting a result; no raw logs or
-experimental probe scripts are needed for a player report.
-
-Keep these distinct symptoms separate until evidence establishes a shared cause:
-
-- [Delayed eGPU detection (#17)](https://github.com/ronnierosal/Re-Gear/issues/17).
-- [Shutdown not completing (#18)](https://github.com/ronnierosal/Re-Gear/issues/18): lost networking alone does not establish power-off.
-- [Built-in controls missing after startup (#19)](https://github.com/ronnierosal/Re-Gear/issues/19).
-- [Sleep/power button failing when detached (#16)](https://github.com/ronnierosal/Re-Gear/issues/16): deferred separately from resource release.
-- [Popup dismissal interrupting docking (#27)](https://github.com/ronnierosal/Re-Gear/issues/27) and [TV profile/HDMI readiness (#28)](https://github.com/ronnierosal/Re-Gear/issues/28).
-- [Future sleep/wake restoration (#29)](https://github.com/ronnierosal/Re-Gear/issues/29): design and validation work, not an available live-disconnect capability.
+[Scripts and evidence limits](Scripts-and-CI) separates read-only
+probes from execution. [Diagnostics](https://github.com/ronnierosal/Re-Gear/blob/main/docs/DIAGNOSTICS.md) and
+[support bundle](https://github.com/ronnierosal/Re-Gear/blob/main/docs/SUPPORT_BUNDLE.md) own export/privacy behavior. UI clipping
+or focus reports should name the installed build, screen and action; report the
+problem without changing display scale or attempting unrelated hardware steps.

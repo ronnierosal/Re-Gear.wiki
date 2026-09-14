@@ -1,59 +1,50 @@
-# Getting started
+# Getting started with Re-Gear
 
-**Audience:** prospective users and developers<br>
-**Reviewed:** 2026-09-08<br>
-**Maturity:** development-only; no general public release or supported installer
+Re-Gear is a Decky plugin for SteamOS handhelds. Start by checking which build you
+have, then open its controls. You do not need a terminal for this guide.
 
-> **Release status — 2026-09-08:** No public supported Re-Gear release is available.
-> Current [GitHub releases](https://github.com/ronnierosal/Re-Gear/releases) are
-> development candidates; ordinary users must not install them. The
-> [Manual Installation](Manual-Installation) guide is conditional on a future
-> verified, supported release ZIP and published checksum.
+## For players — no technical background needed
 
-<!-- Keep this dated status aligned with Home.md. When a supported release is
-verified, update both with its exact release, checksum and support scope. -->
+### Availability
 
-Check [Current State](Current-State), the repository [evidence index](https://github.com/ronnierosal/Re-Gear/blob/main/docs/INDEX.md)
-and [deployment validation contract](https://github.com/ronnierosal/Re-Gear/blob/main/docs/DEPLOYMENT_VALIDATION.md)
-before using a build.
+Re-Gear is under development. GitHub development builds and mockups are not a
+supported public release. Follow the installation instructions for an explicitly
+coordinated test build; do not install another candidate just to match a picture.
+See [installation](Manual-Installation) and [hardware evidence](Supported-Hardware).
 
-## Development releases and compatibility
+### Open Re-Gear
 
-[GitHub releases](https://github.com/ronnierosal/Re-Gear/releases) include
-development candidates. Publicly downloadable does not mean supported,
-hardware-validated or Decky Store registered. The maintainer reports legacy use only on recent test devices; see the [compatibility note](Project-Overview).
-The repository identity cutover is implemented for new builds. Existing test
-installations have not been migrated by that code change; installation and
-rollback remain separately supervised under the
-[cutover procedure](https://github.com/ronnierosal/Re-Gear/blob/main/docs/IDENTITY_CUTOVER.md).
+1. If Re-Gear is already installed, open Steam's **Quick Access** panel, then **Decky**.
+2. Select **Re-Gear** from your installed plugins.
+3. Read the screen and available controls. The earlier documented interface opens
+   **Command Center**, with **Modules** and **Troubleshoot**. New UI test candidates
+   can use a different landing page; follow the labels in your installed build.
 
-## Players and hardware testers
+![Mock opening sequence, not an installed screenshot](https://raw.githubusercontent.com/wiki/ronnierosal/Re-Gear/assets/player-manual/mock-open-regear.png)
 
-For the future supported-release ZIP route through Decky, see
-[Manual Installation](Manual-Installation). There is no public supported Re-Gear
-release yet; ordinary users must not install development artifacts.
+*Mock picture: labels and sequence illustrate the earlier source interface, not
+exact placement or the newer uninstalled UI candidate. If Re-Gear is missing,
+report your installed build.*
 
-Re-Gear is not ready for an ordinary self-service installation. Hardware-facing
-builds are provenance-bound and validated in supervised sessions. Do not select
-an archive by filename or age, copy an unverified build onto a handheld, or use
-development commands as general install instructions.
+### Find a module in that interface
 
-If you are participating in a coordinated test:
+1. Select **Modules** from **Command Center**.
+2. Select **Controller** to read its information and availability message.
+3. Use **Back** to return. Opening the page does not apply a setting.
 
-1. Confirm the exact build revision and artifact checksum.
-2. Begin from the documented Portable baseline.
-3. Follow the installation baseline for your exact profile; current eGPU test builds require a powered-off detach before installation.
-4. Use one watched transition at a time with a rollback plan.
-5. Follow the documented disconnect policy. Current eGPU testing requires complete shutdown before physical disconnection.
+![Mock sequence opening Modules, Controller, then Back](https://raw.githubusercontent.com/wiki/ronnierosal/Re-Gear/assets/player-manual/mock-find-module.png)
 
-## Developers
+*Mock picture: “Read the information” is an instruction, not a literal status.*
 
-The repository uses Python for backend policy/adapters and TypeScript/React for
-the Decky frontend. Read `AGENTS.md`, the
-[documentation index](https://github.com/ronnierosal/Re-Gear/blob/main/docs/INDEX.md),
-and [development workflow](https://github.com/ronnierosal/Re-Gear/blob/main/docs/DEVELOPMENT.md)
-before editing.
+**Decky** is the plugin system. A **module** is a section for a feature.
+**Quick Access** is Steam's side panel. Use the
+[Command Center guide](Command-Center), [short tutorials](Tutorial-Cards)
+or [troubleshooting](Troubleshooting) next.
 
-Start with read-only local tests and fakes. Hardware mutation, deployment, and
-support promotion require separate approval and evidence. See
-[Development](Development) for the normal verification gates.
+## Technical details — for advanced users and contributors
+
+The numbered opening/module flow and generated pictures were reviewed against
+[source ab87e2e](https://github.com/ronnierosal/Re-Gear/commit/ab87e2e0f6b7beb462cacdc7f83e2f5d280844db).
+They are not native validation of later UI builds. See [current evidence](Current-State)
+and [asset provenance](https://github.com/ronnierosal/Re-Gear/blob/main/docs/wiki/assets/player-manual/README.md). Keep real screenshots
+labelled by installed build when they replace these placeholders.

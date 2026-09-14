@@ -1,58 +1,101 @@
-# Command Center
+# Command Center & Quick Access
 
-**Audience:** players and UI contributors<br>
-**Reviewed:** 2026-09-09<br>
-**Maturity:** implemented in source; native Decky/controller validation pending
+The **Command Center** is Re-Gear's at-a-glance control panel. It is meant for things you may want to check or change without leaving your game.
 
-Quick Access puts current state and immediate controls first. **Modules** opens
-deep configuration without leaving a long settings panel beneath the quick tiles.
+Quick Access is for **actions now**. Deeper configuration belongs in the individual Re-Gear pages.
 
-## Quick controls
+---
 
-| Tile | Behavior |
-|---|---|
-| FPS target | Unavailable until a verified frame-rate provider exists. This is separate from Auto TDP's target FPS. |
-| TDP limit | Shows an observed configured limit, not measured power use. Opens device-reported choices and guarded Apply. |
-| Auto TDP | Shows observed loop state independently of power-control enablement. Stop while running; Configure otherwise. |
-| Display target | Opens the same guarded display action as the eGPU module, including return from either docked mode. |
-| Safe Disconnect | Uses the backend's current offer and confirmation. A software-removal result does not authorize pulling the cable. |
+## For players — no technical background needed
 
-Unavailable tiles keep their positions and explain why they cannot act. Unknown
-values remain unknown. Power controls use one shared state/request owner; opening
-a module does not add a second collector. Stop keeps the current power limit;
-Restore returns to saved settings. Saving a mode preference never starts Auto TDP.
+> **Interface preview:** this page describes design intent and developing UI.
+> Mockups and proposed labels are not proof of your installed controls.
+> Follow the available labels in your build; see [current evidence](Current-State).
 
-## Modules and status
+## Command Center overview
 
-**Modules** contains eGPU docking controls, Auto TDP tuning and saved preferences,
-and Controller observations. Benchmark collection remains behind disclosure.
-The **eGPU status** and **Controller status** rows are read-only destinations.
-**Troubleshoot** is available from both Command Center and Modules.
+> ### 🖼️ UI MOCKUP — Command Center overview
+> **TEMPORARY IMAGE PLACEHOLDER**
+>
+> Replace with a final screenshot/mockup showing the complete Re-Gear overlay over a running game.
+>
+> Annotate: **Volume**, **Brightness**, **Quick Access buttons**, **active tab**, and **status information**.
+>
+> Suggested asset: `assets/wiki/mockups/command-center-overview.png`
 
-Back returns to the invoking control; Back at Command Center delegates to Steam.
-Reopening Quick Access starts at Command Center. Native validation of those
-controller interactions is still required.
+The main view is designed around two things:
 
-## Disconnect evidence
+**Everyday controls** — Volume and brightness should be immediately available and visually prominent.
 
-The current backend's unavailable eGPU status can also mean a failed observation
-or missing attachment identity. It does not prove that the device disappeared
-from the bus. The result view preserves reported software-removal outcomes but
-withholds physical cable clearance. Dock USB and Thunderbolt teardown is a
-separate outstanding check. Follow the shutdown-before-disconnect guidance in
-[Safety invariants](https://github.com/ronnierosal/Re-Gear/blob/main/docs/SAFETY_INVARIANTS.md).
-[Issue #147](https://github.com/ronnierosal/Re-Gear/issues/147) tracks the separate
-contract decision; the UI does not decide it.
+**Quick actions** — A compact set of buttons gives you one-press access to the Re-Gear actions you use most.
 
-## Validation and remaining work
+## Navigation
 
-The [UI specification](https://github.com/ronnierosal/Re-Gear/blob/main/docs/UI_SPEC.md)
-and [validation record](https://github.com/ronnierosal/Re-Gear/blob/main/docs/COMMAND_CENTER_VALIDATION.md)
-identify implementation and evidence limits. Browser captures render actual TSX
-with synthetic readings and mocked Decky controls; they are not handheld photos
-or native focus proof. No installation or hardware-tested claim follows from
-source integration.
+Re-Gear is designed to work from a controller.
 
-**Priority:** complete native D-pad, Back, focus and scrolling checks, then capture
-real Decky screenshots. Game-close and sleep integration remains dependent on
-the owning eGPU flow work. See [Current State](Current-State).
+- **D-pad / stick** — move between controls
+- **A** — select or activate
+- **B** — go back
+- **LB / RB** — move between top-level Re-Gear sections when available
+
+> ### 🖼️ UI MOCKUP — Controller navigation
+> **TEMPORARY IMAGE PLACEHOLDER**
+>
+> Show focus moving from Volume → Brightness → Quick Access buttons, with controller button hints.
+>
+> Suggested asset: `assets/wiki/mockups/command-center-navigation.png`
+
+## Quick Access buttons
+
+Quick Access is your personal shortcut area. The exact actions available can grow as Re-Gear modules are added.
+
+A button should tell you what it does at a glance using a recognizable icon and short label. Status-sensitive actions may also communicate whether something is connected, active, ready, or unavailable.
+
+> ### 🖼️ UI MOCKUP — Quick Access buttons
+> **TEMPORARY IMAGE PLACEHOLDER**
+>
+> Close-up of the Quick Access button grid with several example actions and one focused button.
+>
+> Suggested asset: `assets/wiki/mockups/quick-access-buttons.png`
+
+Want a different arrangement? See [Customize Re-Gear](Customize) or jump directly to [Move Quick Access buttons](Rearrange-Quick-Access).
+
+## The other menus
+
+The Command Center is not supposed to contain every setting. Use the top navigation for deeper controls.
+
+### Performance
+
+> 🖼️ **UI MOCKUP PLACEHOLDER — Performance menu**  
+> Suggested asset: `assets/wiki/mockups/performance-menu.png`
+
+Performance-related settings and status live here. [Learn more →](Performance-and-Power)
+
+### eGPU
+
+> 🖼️ **UI MOCKUP PLACEHOLDER — eGPU menu**  
+> Suggested asset: `assets/wiki/mockups/egpu-menu.png`
+
+External GPU, docking, display state, and safe-disconnect controls live here. [Learn more →](eGPU-and-Docking)
+
+### Controllers
+
+> 🖼️ **UI MOCKUP PLACEHOLDER — Controllers menu**  
+> Suggested asset: `assets/wiki/mockups/controllers-menu.png`
+
+Controller status and controller-specific Re-Gear options live here. [Learn more →](Controllers)
+
+### Settings
+
+> 🖼️ **UI MOCKUP PLACEHOLDER — Settings menu**  
+> Suggested asset: `assets/wiki/mockups/settings-menu.png`
+
+General preferences and customization live here.
+
+---
+
+**Next:** [Customize Re-Gear →](Customize)
+
+## Technical details — for advanced users and contributors
+
+See the [owning contract/evidence](https://github.com/ronnierosal/Re-Gear/blob/main/docs/COMMAND_CENTER_VALIDATION.md) and [current state](Current-State). UI PR329 is a separate test candidate; this page does not establish native or hardware acceptance.
